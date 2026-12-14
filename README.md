@@ -135,3 +135,12 @@ To run it in production:
    Point the tunnel at `127.0.0.1` explicitly, and make sure `<your-public-hostname>` in `.env` matches the hostname the tunnel gives you — then recreate the backend (`docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d backend`) so Django picks it up.
 
 4. Verify: `curl https://<your-public-hostname>/api/ping/` should return `{"message":"pong"}`, and the guest demo at `/demo` should load with sample data.
+
+5. Create your account and (optionally) seed it with sample data so the dashboard isn't empty:
+
+   ```bash
+   docker compose -f docker-compose.yml -f docker-compose.prod.yml exec backend python manage.py createsuperuser
+   docker compose -f docker-compose.yml -f docker-compose.prod.yml exec backend python manage.py seed_account --username <your-username>
+   ```
+
+   `seed_account` adds 8 sample home-service leads across all statuses, 4 estimates, 2 contracts, and 5 follow-ups with due dates relative to the day you run it. It is idempotent — re-running it does not create duplicates. All sample people are fictional.
