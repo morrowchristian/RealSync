@@ -259,13 +259,13 @@ export default function LeadsPage() {
             )}
           </div>
 
-          <div className="ml-auto flex flex-wrap items-center gap-2">
+          <div className="flex w-full flex-wrap items-center gap-2 sm:ml-auto sm:w-auto">
             <input
               type="text"
               placeholder="Search leads by name, email, or status..."
               aria-label="Search leads"
               data-testid="leads-search"
-              className="px-3 py-2 border border-gray-300 rounded-full text-sm focus:outline-none focus:ring-1 focus:ring-blue-600 focus:border-blue-600"
+              className="min-w-0 flex-1 basis-full px-3 py-2 border border-gray-300 rounded-full text-sm focus:outline-none focus:ring-1 focus:ring-blue-600 focus:border-blue-600 sm:basis-auto"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
@@ -278,7 +278,7 @@ export default function LeadsPage() {
               aria-label="Filter by status"
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="px-3 py-2 border border-gray-300 rounded-full text-sm bg-white focus:outline-none focus:ring-1 focus:ring-blue-600 focus:border-blue-600"
+              className="min-w-0 flex-1 px-3 py-2 border border-gray-300 rounded-full text-sm bg-white focus:outline-none focus:ring-1 focus:ring-blue-600 focus:border-blue-600 sm:flex-none"
             >
               {statusOptions.map((status) => (
                 <option key={status} value={status}>
@@ -292,7 +292,7 @@ export default function LeadsPage() {
                 setEditMode(false);
                 setModalOpen(true);
               }}
-              className="px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-full hover:bg-blue-700"
+              className="shrink-0 px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-full hover:bg-blue-700"
             >
               + New Lead
             </button>
